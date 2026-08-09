@@ -179,3 +179,4 @@ Postman으로 아래 API를 호출합니다.
 ## 문서
 
 - [API 명세](docs/api.md)
+- [트러블슈팅 기록](docs/troubleshooting.md)
