@@ -19,13 +19,13 @@ public class UserController {
     public ApiResponse<UserResponse> createUser(@RequestBody UserCreateRequest request){
         UserResponse response = userService.createUser(request);
 
-        return ApiResponse.success("회원가입이 완료되었습니다.",response);
+        return ApiResponse.success("회원가입 성공",response);
     }
 
     @PostMapping("/login")
     public ApiResponse<LoginResponse> login(@RequestBody LoginRequest request){
         LoginResponse response = userService.login(request);
 
-        return ApiResponse.success("로그인에 성공했습니다.",response);
+        return ApiResponse.success("로그인 성공",response);
     }
 }

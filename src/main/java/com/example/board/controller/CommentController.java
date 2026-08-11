@@ -24,13 +24,13 @@ public class CommentController {
     public ApiResponse<CommentResponse> createComment(@PathVariable Long postId,@RequestBody CommentCreateRequest request){
         CommentResponse response = commentService.createComment(postId, request);
 
-        return ApiResponse.success("댓글이 작성되었습니다.",response);
+        return ApiResponse.success("댓글 생성 성공",response);
     }
 
     @GetMapping("/posts/{postId}/comments")
     public ApiResponse<List<CommentResponse>> getComments(@PathVariable Long postId){
         List<CommentResponse> response = commentService.getComments(postId);
 
-        return ApiResponse.success(response);
+        return ApiResponse.success("댓글 목록 조회 성공",response);
     }
 }
