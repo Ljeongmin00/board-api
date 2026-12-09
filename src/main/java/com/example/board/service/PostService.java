@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.example.board.domain.User;
 import com.example.board.repository.UserRepository;
 import com.example.board.exception.UserNotFoundException;
+import com.example.board.repository.CommentRepository;
 
 import java.util.List;
 
@@ -21,10 +22,12 @@ import java.util.List;
 public class PostService {
     private final PostRepository postRepository;
     private final UserRepository userRepository;
+    private final CommentRepository commentRepository;
 
-    public PostService(PostRepository postRepository, UserRepository userRepository){
+    public PostService(PostRepository postRepository, UserRepository userRepository, CommentRepository commentRepository){
         this.postRepository = postRepository;
         this.userRepository = userRepository;
+        this.commentRepository = commentRepository;
     }
 
     @Transactional
@@ -74,6 +77,9 @@ public class PostService {
     @Transactional
     public void deletePost(Long id){
         Post post = getPostOrThrow(id);
+
+        commentRepository.deleteByPostId(id);
+        commentRepository.flush();
 
         postRepository.delete(post);
     }
