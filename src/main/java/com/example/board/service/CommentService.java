@@ -60,6 +60,6 @@ public class CommentService {
 
     private User getUserOrThrow(Long userId){
         return userRepository.findById(userId)
-                .orElseThrow(() -> new PostNotFoundException(userId));
+                .orElseThrow(() -> new UserNotFoundException(userId));
     }
 }
